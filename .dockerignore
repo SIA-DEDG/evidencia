@@ -1,0 +1,18 @@
+.git
+node_modules
+dist
+backups
+__pycache__
+*.tsbuildinfo
+.codex-syntax-check
+
+# Segredos locais: a aplicação recebe a conexão do banco pelo docker-compose.yml.
+.env
+.env.*
+
+# Não fazem parte do build do site.
+tools
+tests
+docs
+Dockerfile
+docker-compose.yml

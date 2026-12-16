@@ -61,6 +61,6 @@ O retorno esperado é JSON com status 200. Respostas comuns:
 - `500`: confira conectividade, credenciais, SSL e logs da Function;
 - `404`: confirme que `api/dashboard.ts` foi enviado ao repositório e faça um novo deploy.
 
-## 5. Migração futura para VPS
+## 5. Migração para VPS
 
-Na VPS, mantenha `server/dashboardService.ts` e exponha `/api/dashboard` com um processo Node. O Nginx servirá `dist/` e encaminhará `/api/*` para esse processo. O frontend e as consultas do serviço não precisam ser reescritos; muda apenas o adaptador HTTP usado pela hospedagem.
+O deploy em VPS, com Docker Compose e PostgreSQL próprio, está descrito em [VPS_DEPLOYMENT.md](VPS_DEPLOYMENT.md). O frontend e as consultas de `server/dashboardService.ts` não mudam.

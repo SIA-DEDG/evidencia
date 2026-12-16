@@ -16,6 +16,11 @@ npm run build
 npm run preview
 ```
 
+## Deploy
+
+- VPS com Docker Compose (aplicação + PostgreSQL próprio): [docs/VPS_DEPLOYMENT.md](docs/VPS_DEPLOYMENT.md).
+- Vercel: [docs/VERCEL_DEPLOYMENT.md](docs/VERCEL_DEPLOYMENT.md).
+
 ## Telas implementadas
 
 - Sobre o Painel
