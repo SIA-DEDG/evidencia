@@ -3,6 +3,9 @@ dist/
 __pycache__/
 backups/
 *.tsbuildinfo
+.codex-syntax-check/
+# Dumps e backups do PostgreSQL (docs/VPS_DEPLOYMENT.md): contêm os dados do banco.
+*.dump
 .env
 .env.*
 !.env.example
