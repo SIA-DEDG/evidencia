@@ -67,7 +67,8 @@
 .home-assistant-v3-features h3 { margin: 0; color: #fff; font-size: 15px; font-weight: 600; line-height: normal; }
 .home-assistant-v3-features p { margin: 4px 0 0; color: #c9ddf4; font-size: 13px; line-height: 19px; }
 
-.home-assistant-v3-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 32px; }
+/* O aviso de indisponibilidade fica sob o botão, dentro do respiro inferior, sem alterar a altura de 520px do Figma. */
+.home-assistant-v3-actions { position: relative; margin-top: 32px; }
 
 .home-assistant-v3-action {
   display: inline-flex;
@@ -89,9 +90,9 @@
 .home-assistant-v3-action img { display: block; max-width: none; }
 .home-assistant-v3-action:disabled { cursor: not-allowed; opacity: .72; }
 .home-assistant-v3-action:focus-visible { outline: 3px solid #ffd000; outline-offset: 3px; }
-.home-assistant-v3-unavailable { margin: 0; color: #ffd98a; font-size: 13px; font-weight: 600; }
+.home-assistant-v3-unavailable { position: absolute; top: calc(100% + 8px); left: 0; margin: 0; color: #ffd98a; font-size: 13px; font-weight: 600; white-space: nowrap; }
 
-.home-assistant-v3-radar { position: relative; flex: 0 0 360px; height: 360px; margin-top: 44px; overflow: hidden; }
+.home-assistant-v3-radar { position: relative; flex: 0 0 360px; height: 360px; overflow: hidden; }
 .home-assistant-v3-radar img { position: absolute; top: 7.95px; left: 7.95px; display: block; max-width: none; }
 
 @media (max-width: 1180px) {
@@ -106,6 +107,7 @@
 
 @media (max-width: 640px) {
   .home-assistant-v3-inner { padding: 36px 24px 40px; }
+  .home-assistant-v3-unavailable { white-space: normal; }
   .home-assistant-v3 h2 { font-size: 26px; }
   .home-assistant-v3-lead { font-size: 14px; }
   .home-assistant-v3-features { grid-template-columns: 1fr; }

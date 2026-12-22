@@ -98,7 +98,7 @@ export function DashboardPage({ data, onClpModeChange, onFiltersChange }: Dashbo
           ) : (
             <>
               <h1 className="text-xl font-semibold text-brand-700 dark:text-blue-200">CLP - Ranking de Competitividade dos {municipal ? 'Municípios' : 'Estados'}</h1>
-              <p className="mt-2 text-sm text-ink dark:text-slate-300">
+              <p className="mt-1.5 text-sm text-black dark:text-slate-300">
                 O CLP possui dados disponíveis em nível de município. Use o alternador ao lado para comparar estados ou municípios.
               </p>
             </>

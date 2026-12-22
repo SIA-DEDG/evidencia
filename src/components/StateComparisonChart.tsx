@@ -80,8 +80,8 @@ function StateBarLabel({ index, labelColor, ranking, scoreDecimals, viewBox }: L
 
   return (
     <g aria-hidden="true">
-      <text fill={labelColor} fontFamily="Inter, Arial, sans-serif" fontSize={14} fontWeight={700} textAnchor="middle" x={x} y={y - 28}>{item.position}º</text>
-      <text fill={item.wasNull ? '#bd2830' : '#4f5055'} fontFamily="Inter, Arial, sans-serif" fontSize={12} fontWeight={500} textAnchor="middle" x={x} y={y - 10}>
+      <text fill={labelColor} fontFamily="Montserrat, Arial, sans-serif" fontSize={14} fontWeight={700} textAnchor="middle" x={x} y={y - 28}>{item.position}º</text>
+      <text fill={item.wasNull ? '#bd2830' : '#4f5055'} fontFamily="Montserrat, Arial, sans-serif" fontSize={12} fontWeight={500} textAnchor="middle" x={x} y={y - 10}>
         {item.value.toFixed(scoreDecimals)}{item.wasNull ? '*' : ''}
       </text>
     </g>

@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import './HomeNewsV3.css'
 
 type NewsImage =
@@ -108,7 +108,9 @@ function NewsCardImage({ image }: { image: NewsImage }) {
 
 export function HomeNewsV3() {
   const viewportRef = useRef<HTMLDivElement>(null)
+  const pageRefs = useRef<(HTMLUListElement | null)[]>([])
   const [perPage, setPerPage] = useState(3)
+  const [viewportHeight, setViewportHeight] = useState<number>()
   const [page, setPage] = useState(0)
   const [paused, setPaused] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
   const [interacting, setInteracting] = useState(false)
@@ -123,6 +125,17 @@ export function HomeNewsV3() {
     observer.observe(viewport)
     return () => observer.disconnect()
   }, [])
+
+  // O carrossel acompanha a altura da página visível; sem isso, a página mais alta abriria um vão antes da paginação.
+  useLayoutEffect(() => {
+    const current = pageRefs.current[currentPage]
+    if (!current) return
+    const update = () => setViewportHeight(current.offsetHeight)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(current)
+    return () => observer.disconnect()
+  }, [currentPage, perPage])
 
   const goTo = (target: number) => setPage((target + pageCount) % pageCount)
 
@@ -178,33 +191,39 @@ export function HomeNewsV3() {
         onMouseLeave={() => setInteracting(false)}
         ref={viewportRef}
         role="region"
+        style={{ height: viewportHeight }}
       >
-        <ul
+        {/* Cada página é uma linha própria: os cards igualam a altura só com os vizinhos da mesma página, como no Figma. */}
+        <div
           className="home-news-track"
           id="home-news-track"
           style={{ '--news-per-page': perPage, '--news-page': currentPage } as CSSProperties}
         >
-          {news.map((item, index) => {
-            const visible = Math.floor(index / perPage) === currentPage
+          {Array.from({ length: pageCount }, (_, pageIndex) => {
+            const visible = pageIndex === currentPage
             return (
-              <li aria-hidden={!visible} className="home-news-card" key={item.id}>
-                <NewsCardImage image={item.image} />
-                <div className="home-news-card-body">
-                  <p className="home-news-meta">
-                    <span>{item.source}</span>
-                    <time dateTime={item.date.iso}>{item.date.label}</time>
-                  </p>
-                  <h3>{item.title}</h3>
-                  <p className="home-news-summary">{item.summary}</p>
-                  <a className="home-news-read" href={item.href} rel="noreferrer" tabIndex={visible ? undefined : -1} target="_blank">
-                    Ler notícia <span className="sr-only">: {item.title}</span>
-                    <img alt="" aria-hidden="true" height="16" src="/assets/news-arrow-right.svg" width="16" />
-                  </a>
-                </div>
-              </li>
+              <ul aria-hidden={!visible} className="home-news-page" key={pageIndex} ref={(element) => { pageRefs.current[pageIndex] = element }}>
+                {news.slice(pageIndex * perPage, (pageIndex + 1) * perPage).map((item) => (
+                  <li className="home-news-card" key={item.id}>
+                    <NewsCardImage image={item.image} />
+                    <div className="home-news-card-body">
+                      <p className="home-news-meta">
+                        <span>{item.source}</span>
+                        <time dateTime={item.date.iso}>{item.date.label}</time>
+                      </p>
+                      <h3>{item.title}</h3>
+                      <p className="home-news-summary">{item.summary}</p>
+                      <a className="home-news-read" href={item.href} rel="noreferrer" tabIndex={visible ? undefined : -1} target="_blank">
+                        Ler notícia <span className="sr-only">: {item.title}</span>
+                        <img alt="" aria-hidden="true" height="16" src="/assets/news-arrow-right.svg" width="16" />
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             )
           })}
-        </ul>
+        </div>
       </div>
 
       <div className="home-news-pagination">

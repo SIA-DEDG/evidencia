@@ -54,18 +54,16 @@
   gap: 10px;
   margin: 0;
   color: #8fc3ee;
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 1.04px;
+  letter-spacing: .08em;
   line-height: normal;
   text-transform: uppercase;
 }
 
 .home-hero-v3-eyebrow::before { width: 8px; height: 8px; flex: 0 0 8px; background: #ffd100; content: ''; }
 
-.home-hero-v3 h1 { display: flex; flex-direction: column; gap: 6px; margin: 20px 0 0; font-size: 50px; font-weight: 700; letter-spacing: -.75px; line-height: 58px; }
-.home-hero-v3 h1 > span { white-space: nowrap; }
+.home-hero-v3 h1 { width: 700px; max-width: 100%; margin: 20px 0 0; font-size: 50px; font-weight: 700; line-height: 60px; }
 .home-hero-v3 h1 mark { background: transparent; color: #ffd100; }
 .home-hero-v3 h1 em { color: #7db8ff; font-style: normal; }
 
@@ -101,7 +99,7 @@
 .home-hero-v3-stats { display: flex; width: 660px; max-width: 100%; align-items: flex-start; margin: 21px 0 0; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 27px; }
 .home-hero-v3-stats > div { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid rgba(255, 255, 255, .18); padding: 0 28px; white-space: nowrap; }
 .home-hero-v3-stats > div:first-child { border-left: 0; padding-left: 0; white-space: normal; }
-.home-hero-v3-stats dt { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 26px; font-weight: 600; line-height: 32px; white-space: pre; }
+.home-hero-v3-stats dt { font-size: 26px; font-weight: 600; line-height: 32px; white-space: nowrap; }
 .home-hero-v3-stats dd { margin: 0; color: #8fc3ee; font-size: 13px; font-weight: 500; line-height: normal; }
 .home-hero-v3-stats > div:first-child dd { width: 190px; }
 
@@ -183,8 +181,7 @@
   .home-hero-v3 { min-height: 0; }
   .home-hero-v3-art { right: -330px; opacity: .3; }
   .home-hero-v3-content { padding: 48px 24px 38px; }
-  .home-hero-v3 h1 { display: block; font-size: clamp(32px, 8vw, 46px); line-height: 1.2; }
-  .home-hero-v3 h1 > span { white-space: normal; }
+  .home-hero-v3 h1 { font-size: clamp(32px, 8vw, 46px); line-height: 1.2; }
   .home-hero-v3-description { font-size: 16px; line-height: 1.6; }
   .home-hero-v3-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; }
   .home-hero-v3-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }

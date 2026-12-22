@@ -59,13 +59,15 @@ export function HeaderIntegration({
         fontScale={fontScale}
         fontScales={[0.9, 1, 1.1, 1.2]}
         homeHref="/#/sobre"
+        desktopLogoHeight={56}
+        desktopLogoWidth={262}
         logoAlt="EvidencIA Inovação"
         logoSrc="/assets/evidencia-logo.svg"
         logos={[
           {
-            src: '/assets/sia-logo.png',
+            src: '/assets/sia-governo-piaui-logo.png',
             alt: 'Secretaria de Inteligência Artificial, Economia Digital, Ciência, Tecnologia e Inovação — Governo do Estado do Piauí',
-            width: 242,
+            width: 238,
             height: 66,
           },
         ]}

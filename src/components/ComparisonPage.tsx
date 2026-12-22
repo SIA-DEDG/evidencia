@@ -20,6 +20,7 @@ import {
 } from 'recharts'
 import { BrazilMap } from './BrazilMap'
 import { FilterDrawer } from './FilterDrawer'
+import { RankingCard, SummaryWatermark } from './SummaryCards'
 import { ComparisonHighlights } from './ComparisonHighlights'
 import { hasResponsibility, ResponsibilityDetails, responsibilityHeader, ResponsibilityPairCell } from './IndicatorResponsibility'
 import { childRows, conceptRows, type ConceptChildRow, type ConceptRow } from '../data/comparisonRelations'
@@ -155,9 +156,10 @@ function StudySummaryCard({ data, label, metricName }: { data: DashboardDataset;
 
   return (
     <article className="summary-card comparison-summary-card">
+      <SummaryWatermark />
       <p className="eyebrow">Estudo</p>
-      <h3 className="text-lg font-semibold text-brand-700">{label}</h3>
-      <p className="text-sm text-muted">{metricName} · {label}</p>
+      <h3 className="summary-card-title">{label}</h3>
+      <p className="summary-card-metric">{metricName} · {label}</p>
       <div className="comparison-summary-stats">
         {stats.map((stat) => (
           <div key={stat.caption}>
@@ -175,33 +177,14 @@ function StudySummaryCard({ data, label, metricName }: { data: DashboardDataset;
 }
 
 function TopStatesCard({ data, metricName }: { data: DashboardDataset; metricName: string }) {
-  const [first, ...remaining] = data.nationalRanking.slice(0, 5)
-  return (
-    <article className="summary-card ranking-summary comparison-top-card">
-      <p className="eyebrow">Top 5 Brasil · {metricName} CLP</p>
-      {first && (
-        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <strong className="min-w-0 break-words text-lg leading-snug text-brand-700">{first.position}º {first.name}</strong>
-          <span className="text-sm text-muted">nota {rawScore(first.value, 2)}</span>
-        </div>
-      )}
-      <div className="mt-3 grid grid-flow-col grid-cols-2 grid-rows-2 gap-x-4 gap-y-2">
-        {remaining.map((item) => (
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1" key={item.code ?? item.name}>
-            <strong className="min-w-0 break-words text-base leading-snug text-brand-700">{item.position}º {item.name}</strong>
-            <span className="text-sm text-muted">{rawScore(item.value, 2)}</span>
-          </div>
-        ))}
-      </div>
-    </article>
-  )
+  return <RankingCard className="comparison-top-card" decimals={2} metric={`${metricName} CLP`} ranking={data.nationalRanking} title="Top 5 Brasil" />
 }
 
 function PositionLabel({ value, width, x, y }: LabelProps) {
   if (value === null || value === undefined || typeof x !== 'number' || typeof y !== 'number' || typeof width !== 'number') return null
   const [position, score] = String(value).split('|')
   return (
-    <text fill="#034ea2" fontFamily="Inter, Arial, sans-serif" fontSize="14" textAnchor="middle" x={x + width / 2} y={Math.max(16, y - 28)}>
+    <text fill="#034ea2" fontFamily="Montserrat, Arial, sans-serif" fontSize="14" textAnchor="middle" x={x + width / 2} y={Math.max(16, y - 28)}>
       <tspan fontWeight="700" x={x + width / 2}>{position === '—' ? position : `${position}º`}</tspan>
       <tspan fontSize="12" x={x + width / 2} dy="18">{score}</tspan>
     </text>

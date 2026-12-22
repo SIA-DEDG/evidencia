@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Rubik:wght@400;500&display=swap');
+/* Uma única família em todo o projeto (Style guide do Figma, bloco 02 · Tipografia). */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color-scheme: light; }
+  :root { font-family: Montserrat, ui-sans-serif, system-ui, sans-serif; color-scheme: light; }
   :root[data-theme='dark'] { color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; min-width: 320px; min-height: 100vh; background: #f3f6fa; }
@@ -720,7 +721,7 @@
     height: 16px;
     align-items: center;
     gap: 4px;
-    font-family: Inter, sans-serif;
+    font-family: Montserrat, sans-serif;
     font-size: 14px;
     font-weight: 500;
     line-height: normal;
@@ -746,7 +747,7 @@
     background: rgba(128, 152, 172, .2);
     padding: 3px 10px;
     color: #4c6379;
-    font-family: Inter, sans-serif;
+    font-family: Montserrat, sans-serif;
     font-size: 13px;
     font-weight: 400;
     line-height: normal;
@@ -762,7 +763,7 @@
     border-top: 1px solid #dceaf9;
     padding-top: 14px;
     color: #4c6379;
-    font-family: Inter, sans-serif;
+    font-family: Montserrat, sans-serif;
     font-size: 12px;
     font-weight: 400;
     line-height: normal;
@@ -810,7 +811,7 @@
     align-items: center;
     gap: 4px;
     color: #1a73e8;
-    font-family: Inter, sans-serif;
+    font-family: Montserrat, sans-serif;
     font-size: 12px;
     font-weight: 400;
     line-height: normal;
@@ -862,12 +863,14 @@
   .tag { @apply rounded-full px-2 py-1 text-[10px] leading-none; }
   .tag-blue { @apply bg-blue-100 text-[#0b4f91] dark:bg-blue-900/40 dark:text-blue-200; }
   .tag-gray { @apply bg-slate-200 text-muted dark:bg-slate-700 dark:text-slate-200; }
-  .segment-control { @apply flex h-9 shrink-0 rounded-full border border-[#d9d9d9] bg-[#e9e9e9] text-sm dark:bg-slate-800; font-family: Montserrat, sans-serif; }
-  .segment-control button { @apply flex items-center justify-center gap-2.5 rounded-full px-4 text-[#515357] transition dark:text-slate-300; }
+  /* Segment control — Figma 3810:2150 ("Detalhar por") e 4174:15217 (Estados/Municípios): fundo #e9e9e9, raio 8, respiro 4, botões com raio 6. */
+  .segment-control { @apply flex shrink-0 items-center gap-1 rounded-lg border border-[#d9d9d9] bg-[#e9e9e9] p-1 text-sm dark:bg-slate-800; }
+  .segment-control button { @apply flex items-center justify-center gap-2.5 rounded-md px-4 py-2 font-medium leading-5 text-[#515357] transition hover:bg-white/60 dark:text-slate-300; }
   .segment-control button svg { @apply size-[18px]; }
-  .segment-control .segment-active { @apply -m-px border border-brand-500 bg-brand-500 font-medium text-white; }
+  .segment-control .segment-active { @apply bg-brand-500 text-white hover:bg-brand-500; }
   .clp-territory-control { border: 0; }
-  .clp-territory-control .segment-active { margin: 0; border: 0; }
+  .clp-territory-control button { font-weight: 400; letter-spacing: -.011em; line-height: 1.5; }
+  .clp-territory-control .segment-active { font-weight: 500; }
   .clp-territory-icon { display: block; width: 18px; height: 18px; flex-shrink: 0; background: currentColor; mask-repeat: no-repeat; mask-position: center; }
   .clp-territory-icon-states { mask-image: url('/assets/clp-states.svg'); mask-size: 18px 18px; }
   .clp-territory-icon-municipalities { mask-image: url('/assets/clp-municipalities.svg'); mask-size: 16.4991px 16.5px; }
@@ -877,21 +880,36 @@
   .dashboard-filter-intro { @apply mt-5 max-w-[977px]; }
   .dashboard-filter-intro h2 { @apply text-lg font-semibold text-brand-700; line-height: normal; }
   .dashboard-filter-intro p { @apply mt-2.5 text-sm text-black; line-height: normal; }
-  .filter-panel { @apply min-h-[101px] rounded-[10px] border border-[#e6e6e7] bg-[#fdfeff] p-4 dark:border-slate-700 dark:bg-slate-900; }
+  .filter-panel { @apply min-h-[101px] rounded-[6px] border border-[#e6e6e7] bg-[#fdfeff] p-4 dark:border-slate-700 dark:bg-slate-900; }
   .filter-layout { @apply grid w-full grid-cols-1 gap-4; }
   .filter-comparison-group { @apply grid min-w-0 grid-cols-1 gap-4; }
   .filter-vs { @apply hidden text-[10px] font-semibold uppercase text-muted; }
   .field-label { @apply mb-[10px] block text-xs font-semibold uppercase leading-[15px] text-brand-700 dark:text-blue-200; }
-  .field-select { @apply h-[42px] w-full appearance-none rounded-[10px] border border-[#e6e6e7] bg-white py-2.5 pl-4 pr-9 text-sm font-medium text-[#00112e] transition hover:border-blue-300 disabled:bg-[#f3f3f3] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-800; background-image: url('/assets/highlight-chevron-blue.svg'); background-position: right 16px center; background-repeat: no-repeat; background-size: 14px 14px; }
-  .field-select:disabled { background-image: none; }
+  .field-select { @apply h-[42px] w-full appearance-none rounded-[6px] border border-[#e6e6e7] bg-white py-2.5 pl-4 pr-9 text-sm font-medium text-[#00112e] transition hover:border-blue-300 disabled:bg-[#f3f3f3] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-800; background-image: url('/assets/select-chevron.svg'); background-position: right 17px center; background-repeat: no-repeat; background-size: 10px 6px; }
+  /* A região é derivada do estado: no Figma o campo fica esmaecido (70%), mas mantém o chevron. */
+  .field-select:disabled { @apply cursor-not-allowed opacity-70 hover:border-[#e6e6e7]; }
   .summary-grid { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-5; }
-  .summary-card { @apply min-w-0 min-h-[118px] rounded-[10px] border border-brand-500 p-4; background-image: linear-gradient(158deg, #e1edfa 2%, white 110%); }
-  .summary-card > h3 { @apply mt-2.5 font-bold; line-height: normal; }
-  .summary-card > h3 + p { @apply mt-1.5 text-sm leading-relaxed; }
-  .summary-card > .eyebrow { @apply text-sm leading-snug tracking-normal; }
-  .summary-card-primary { @apply border-brand-500; }
-  .ranking-summary { @apply min-h-[118px] border-brand-500; }
-  .ranking-summary > .eyebrow { @apply text-sm normal-case; }
+  /* Cards de resumo — Figma 3810:1395 / 3821:1203: borda 1px, raio 6, gradiente e marca-d'água da lâmpada a 7%. */
+  .summary-card { @apply relative isolate min-w-0 overflow-hidden rounded-[6px] border border-brand-500 p-4; min-height: 151px; background-image: linear-gradient(166.91deg, #e1edfa 10.232%, #fff 99.71%); }
+  .summary-watermark { position: absolute; z-index: -1; top: 19.99px; right: -31.08px; width: 113.17px; height: 158.55px; opacity: .07; pointer-events: none; transform-origin: top right; }
+  .summary-watermark img { position: absolute; display: block; max-width: none; }
+  .summary-watermark-top { top: 0; left: 0; }
+  .summary-watermark-base { top: 121.87px; left: 31.09px; }
+  .summary-card > .eyebrow { @apply text-xs font-semibold uppercase tracking-normal text-brand-700; line-height: 19.25px; }
+  .summary-card-title { @apply min-w-0 break-words pt-2.5 text-lg font-bold text-brand-700; line-height: normal; }
+  .summary-card-metric { @apply pt-1.5 text-sm text-muted; line-height: 22.75px; }
+  .summary-card-rank { @apply flex flex-wrap items-baseline gap-1.5 pt-3; }
+  .summary-card-rank strong { @apply text-xl font-bold text-brand-700; line-height: 24px; }
+  .summary-card-rank span { @apply text-sm text-muted; line-height: 20px; }
+  .ranking-summary > .eyebrow { @apply normal-case; line-height: 20px; }
+  .ranking-summary-first { @apply flex flex-wrap items-baseline gap-1.5 pt-2.5; }
+  .ranking-summary-first strong { @apply min-w-0 break-words text-lg font-bold text-brand-700; line-height: 24.75px; }
+  .ranking-summary-first span { @apply text-sm text-muted; line-height: 20px; }
+  .ranking-summary-rest { @apply m-0 flex list-none flex-wrap items-baseline gap-x-3 gap-y-1.5 p-0 pt-3; }
+  /* Duas colunas como no Figma (108px no card estreito, metade no largo); nomes longos de município ocupam a linha toda. */
+  .ranking-summary-rest li { @apply flex max-w-full items-baseline gap-1.5 whitespace-nowrap; flex: 1 0 calc(50% - 6px); }
+  .ranking-summary-rest strong { @apply min-w-0 overflow-hidden text-ellipsis text-sm font-bold text-brand-700; line-height: 20px; }
+  .ranking-summary-rest span { @apply shrink-0 text-xs text-muted; line-height: 16px; }
   .eyebrow { @apply text-[10px] font-semibold uppercase tracking-wide text-brand-700 dark:text-blue-300; }
   .section-title { @apply text-base font-semibold text-brand-700 dark:text-blue-200; line-height: normal; }
   .section-description { @apply mt-1.5 text-sm text-[#404040] dark:text-slate-400; line-height: normal; }
@@ -920,20 +938,25 @@
   .dashboard-results-panel { @apply mt-[30px] flex min-w-0 flex-col gap-5 rounded-[10px] bg-[#fdfeff] p-4 dark:bg-slate-900; }
   .comparison-filter-layout { @apply min-h-[69px]; }
   .comparison-summary-grid { @apply mt-[30px] grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-3; }
-  .comparison-summary-stats { @apply mt-2.5 grid grid-cols-3 divide-x divide-[#b7c9dc]; }
-  .comparison-summary-stats > div { @apply min-w-0 px-2 first:pl-0 last:pr-0; }
-  .comparison-rank { @apply flex min-w-0 items-end gap-1 whitespace-nowrap leading-none; }
-  .comparison-rank strong { @apply text-xl font-bold text-brand-700; }
-  .comparison-rank > span { @apply text-base font-bold text-[#4f5055]; }
-  .comparison-score { @apply mt-1.5 text-sm leading-snug text-[#4f5055]; }
-  .comparison-stat-caption { @apply mt-2 block text-sm font-semibold leading-snug text-black; }
+  /* Card "Estudo" do Comparativo — Figma 3816:1337 (a lâmpada é a mesma arte, 1,344× maior no card de 203px). */
+  .comparison-summary-card, .comparison-top-card { min-height: 203px; background-image: linear-gradient(169.69deg, #e1edfa 10.232%, #fff 99.71%); }
+  .comparison-summary-card .summary-watermark, .comparison-top-card .summary-watermark { top: 27.22px; right: -42.6px; transform: scale(1.3443); }
+  .comparison-summary-stats { @apply mt-3 grid grid-cols-3 gap-2; }
+  .comparison-summary-stats > div { @apply flex min-w-0 flex-col gap-1; }
+  .comparison-summary-stats > div + div { @apply border-l border-[#b7c9dc] pl-2; }
+  .comparison-rank { @apply flex min-w-0 items-baseline gap-1 whitespace-nowrap; }
+  .comparison-rank strong { @apply text-xl font-bold text-brand-700; line-height: 28px; }
+  .comparison-rank > span { @apply text-base font-bold text-[#4f5055]; line-height: 24px; }
+  .comparison-score { @apply text-sm text-[#4f5055]; line-height: 19.25px; }
+  .comparison-stat-caption { @apply block text-sm font-semibold text-black; line-height: 19.25px; }
   .comparison-chart-grid { @apply grid min-w-0 grid-cols-1 gap-8 xl:grid-cols-2 xl:gap-10; }
   .comparison-scatter-canvas { @apply h-[440px] w-full; }
   .comparison-bars-section { @apply mt-4 min-w-0 border-t border-line pt-8 dark:border-slate-700; }
   .comparison-pair-name { @apply inline-flex flex-col gap-0.5; }
   .comparison-pair-name b { @apply mr-1 text-[10px] font-semibold uppercase tracking-wide text-muted; }
   .comparison-pair-note { @apply mt-1 block whitespace-normal text-[11px] font-normal leading-snug text-muted; }
-  .filter-drawer-trigger { @apply fixed left-0 z-40 flex h-14 w-16 -translate-x-full items-center justify-center rounded-r-full border border-l-0 border-[#e6e6e7] bg-white pr-1 text-brand-700 opacity-0 shadow-[0_4px_14px_rgba(3,78,162,.18)] transition duration-200 hover:bg-[#eef6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-blue-200; top: calc(env(safe-area-inset-top, 0px) + var(--filter-drawer-offset, 0px) + 16px); }
+  /* Botão flutuante dos filtros em azul sólido, para se destacar do fundo claro da página ao rolar. */
+  .filter-drawer-trigger { @apply fixed left-0 z-40 flex h-14 w-16 -translate-x-full items-center justify-center rounded-r-full border-0 bg-brand-500 pr-1 text-white opacity-0 shadow-[0_6px_18px_rgba(3,78,162,.38)] transition duration-200 hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f8fd1] focus-visible:ring-offset-2; top: calc(env(safe-area-inset-top, 0px) + var(--filter-drawer-offset, 0px) + 16px); }
   .filter-drawer-trigger-visible { @apply translate-x-0 opacity-100; }
   .filter-drawer-backdrop { @apply fixed inset-0 z-[90] bg-[#00112e]/30; }
   .filter-drawer { @apply invisible fixed bottom-0 left-0 top-0 z-[91] flex w-[320px] max-w-[88vw] -translate-x-full flex-col bg-[#fdfeff] shadow-[4px_0_24px_rgba(0,17,46,.18)] transition-[transform,visibility] duration-200 dark:bg-slate-900; }
@@ -1006,11 +1029,12 @@
   .pillar-chart { @apply flex h-full min-w-0 flex-col; }
   .pillar-chart > .source-line { @apply mt-auto; }
   .pillar-chart-canvas { @apply my-5 h-[400px] min-w-0; }
-  .insight-level-toolbar { @apply mt-[30px] flex flex-wrap items-center gap-3 text-sm font-medium text-[#404040]; }
-  .insight-search-root { @apply relative ml-auto w-full sm:w-[280px]; }
-  .insight-search { @apply flex h-10 w-full cursor-text items-center gap-2 rounded-[10px] border border-[#e6e6e7] bg-white px-3 text-[#404040] transition focus-within:border-[#034ea2] focus-within:ring-1 focus-within:ring-[#034ea2] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300; }
+  /* Barra "Detalhar por" — Figma 3810:2150: rótulo, segment control e busca de 400px lado a lado, gap 16. */
+  .insight-level-toolbar { @apply mt-[30px] flex flex-wrap items-center gap-4 text-sm font-medium leading-5 text-[#404040]; }
+  .insight-search-root { @apply relative w-full sm:w-[400px]; }
+  .insight-search { @apply flex h-10 w-full cursor-text items-center gap-2 rounded-[6px] border border-[#e6e6e7] bg-white px-3 text-[#404040] transition focus-within:border-[#034ea2] focus-within:ring-1 focus-within:ring-[#034ea2] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300; }
   .insight-search svg { @apply shrink-0; }
-  .insight-search input { @apply min-w-0 flex-1 border-0 bg-transparent p-0 text-sm font-normal text-[#262626] outline-none placeholder:text-[#666] dark:text-slate-100; }
+  .insight-search input { @apply min-w-0 flex-1 border-0 bg-transparent p-0 text-sm font-normal text-[#262626] outline-none placeholder:text-[#757575] dark:text-slate-100; }
   .insight-search-results { @apply absolute right-0 top-full z-[60] m-0 mt-1.5 max-h-[320px] w-full list-none overflow-y-auto rounded-lg border border-[#dbe5f0] bg-[#fdfeff] p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900; }
   .insight-search-result { @apply flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-[13px] font-normal leading-snug text-[#1e3a5f] dark:text-slate-100; }
   .insight-search-result-active { @apply bg-[#eef6ff] dark:bg-slate-800; }
@@ -1030,7 +1054,7 @@
   .position-change-header { @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3; }
   .position-change-controls { @apply flex flex-wrap items-center gap-x-6 gap-y-3; }
   .position-change-years { @apply flex items-center gap-2 text-sm font-medium text-[#404040]; }
-  .position-change-select.field-select { @apply h-9 w-[88px] rounded-lg py-1.5 pl-3 pr-8; background-position: right 10px center; background-size: 12px 12px; }
+  .position-change-select.field-select { @apply h-9 w-[88px] rounded-lg py-1.5 pl-3 pr-8; background-position: right 12px center; }
   .position-change-legend { @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#404040]; }
   .position-change-legend li { @apply flex items-center gap-1.5; }
   .position-change-legend span { @apply size-2.5 shrink-0 rounded-full; }
@@ -1074,10 +1098,11 @@
   .ibid-data-info-heading button { @apply flex size-7 shrink-0 items-center justify-center rounded-full hover:bg-blue-50; }
   .detail-expand-control { @apply inline-flex h-9 items-center gap-2 rounded-lg border border-[#c9dcef] bg-white px-3 text-xs font-semibold text-[#0755aa] shadow-sm transition hover:border-[#75a9dc] hover:bg-[#eef6ff] dark:border-slate-700 dark:bg-slate-900 dark:text-blue-200 dark:hover:bg-slate-800; }
   .detail-table-shell { @apply mt-5 max-h-[680px] overflow-auto rounded-[10px] bg-[#fdfeff] outline-none focus-visible:ring-2 focus-visible:ring-[#2f8fd1]/40 dark:border-slate-700 dark:bg-slate-900; }
-  .detail-table { @apply w-full min-w-[1520px] table-fixed border-separate border-spacing-0 text-left text-sm text-[#404040] dark:text-slate-200; font-family: Rubik, sans-serif; letter-spacing: .4px; }
-  .detail-table-comparison { min-width: 1960px; }
-  .detail-table-responsibility { min-width: 1820px; }
-  .detail-table-comparison.detail-table-responsibility { min-width: 2260px; }
+  /* Larguras do Figma (3810:3021): com peso e órgãos responsáveis, as 11 colunas cabem nos 1360px do card sem rolagem. */
+  .detail-table { @apply w-full min-w-[1180px] table-fixed border-separate border-spacing-0 text-left text-sm text-[#404040] dark:text-slate-200; letter-spacing: .4px; }
+  .detail-table-comparison { min-width: 1585px; }
+  .detail-table-responsibility { min-width: 1345px; }
+  .detail-table-comparison.detail-table-responsibility { min-width: 1750px; }
   .detail-table th { @apply sticky top-0 z-20 h-11 bg-brand-500 px-4 py-2 text-sm font-semibold leading-snug tracking-[0.8px] text-[#e6e6e6]; font-family: Montserrat, sans-serif; }
   .detail-hierarchy-header { @apply left-0 z-30; }
   .detail-table th:not(:first-child) { @apply text-center; }
@@ -1088,15 +1113,15 @@
   .detail-table td:nth-child(n+2):nth-child(-n+6) { @apply text-center font-medium tabular-nums; }
   .detail-table-comparison td:nth-child(n+2):nth-child(-n+10) { @apply text-center font-medium tabular-nums; }
   .detail-table td:empty, .detail-table td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
-  .detail-col-hierarchy { width: 350px; }
-  .detail-col-weight { width: 88px; }
-  .detail-col-rank { width: 118px; }
-  .detail-col-score { width: 126px; }
-  .detail-col-year { width: 76px; }
-  .detail-col-description { width: 180px; }
-  .detail-col-unit { width: 150px; }
-  .detail-col-source { width: 170px; }
-  .detail-col-responsibility { width: 300px; }
+  .detail-col-hierarchy { width: 250px; }
+  .detail-col-weight { width: 75px; }
+  .detail-col-rank { width: 106px; }
+  .detail-col-score { width: 96px; }
+  .detail-col-year { width: 74px; }
+  .detail-col-description { width: 170px; }
+  .detail-col-unit { width: 110px; }
+  .detail-col-source { width: 85px; }
+  .detail-col-responsibility { width: 165px; }
   .detail-weight-cell { @apply text-center font-semibold tabular-nums text-brand-700 dark:text-blue-200; }
   .detail-row { @apply bg-white transition-colors hover:bg-[#f5f9fe] dark:bg-slate-900 dark:hover:bg-slate-800; }
   .detail-row-striped { @apply bg-[#f2f8ff] hover:bg-[#e1effd] dark:bg-slate-800; }
@@ -1152,7 +1177,7 @@
     background: #fff;
     padding: 11px 12px;
     color: #203b5b;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: Montserrat, ui-sans-serif, system-ui, sans-serif;
     font-size: 12px;
     font-weight: 500;
     letter-spacing: normal;
@@ -1497,7 +1522,7 @@
   .dashboard-clp-municipios .detail-mobile-row-title,
   .dashboard-clp-municipios .detail-mobile-info,
   .dashboard-clp-municipios .detail-row-depth-0 .detail-row-title { color: var(--dashboard-accent-strong); }
-  .dashboard-clp-municipios .summary-card { border-color: var(--dashboard-accent-border); background-image: linear-gradient(to bottom right, var(--dashboard-accent-soft), white); }
+  .dashboard-clp-municipios .summary-card { border-color: var(--dashboard-accent-border); background-image: linear-gradient(166.91deg, var(--dashboard-accent-soft) 10.232%, #fff 99.71%); }
   .dashboard-clp-municipios .level-badge { border-color: #d7cbed; background-color: #f1ecfa; color: var(--dashboard-accent); }
   .dashboard-clp-municipios .detail-row-striped,
   .dashboard-clp-municipios .detail-mobile-table-row-striped { background-color: var(--dashboard-accent-soft); }
@@ -1612,7 +1637,7 @@
   .summary-grid { grid-template-columns: 1fr; }
   .comparison-filter-layout, .comparison-summary-grid, .comparison-chart-grid { grid-template-columns: minmax(0, 1fr); }
   .comparison-summary-stats { grid-template-columns: 1fr; }
-  .comparison-summary-stats > div { border-left-width: 0; border-top: 1px solid #b7c9dc; padding: 8px 0; }
+  .comparison-summary-stats > div, .comparison-summary-stats > div + div { border-left-width: 0; border-top: 1px solid #b7c9dc; padding: 8px 0; }
   .comparison-summary-stats > div:first-child { border-top-width: 0; padding-top: 0; }
   .comparison-summary-stats > div:last-child { padding-bottom: 0; }
   .comparison-stat-caption { margin-top: 6px; }

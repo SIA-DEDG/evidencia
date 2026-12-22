@@ -50,18 +50,18 @@
 .home-news-read:focus-visible,
 .home-news-pagination button:focus-visible { outline: 2px solid #2f8fd1; outline-offset: 2px; }
 
-.home-news-viewport { overflow: hidden; }
+.home-news-viewport { overflow: hidden; transition: height .5s ease; }
 
 .home-news-track {
   --news-gap: 24px;
   display: flex;
+  align-items: flex-start;
   gap: var(--news-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
   transform: translateX(calc(var(--news-page) * -1 * (100% + var(--news-gap))));
   transition: transform .5s ease;
 }
+
+.home-news-page { display: flex; flex: 0 0 100%; gap: var(--news-gap); margin: 0; padding: 0; list-style: none; }
 
 .home-news-card {
   display: flex;
@@ -107,7 +107,7 @@
 .home-news-stripe-green { background: #00a651; }
 
 .home-news-card-body { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 24px 24px; }
-.home-news-meta { display: flex; align-items: center; gap: 10px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; font-weight: 500; }
+.home-news-meta { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 11px; font-weight: 500; }
 .home-news-meta span { border-radius: 4px; background: #e1edfa; padding: 3px 8px; color: #034ea2; letter-spacing: .04em; text-transform: uppercase; }
 .home-news-meta time { color: #4c6379; }
 .home-news-card h3 { margin: 0; color: #031d3c; font-size: 18px; font-weight: 600; line-height: 25px; }
@@ -128,7 +128,7 @@
 .home-news-read img { display: block; max-width: none; }
 
 .home-news-pagination { display: flex; align-items: center; gap: 16px; }
-.home-news-pagination > p { margin: 0; color: #4c6379; font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 500; }
+.home-news-pagination > p { margin: 0; color: #4c6379; font-size: 12px; font-weight: 500; white-space: nowrap; }
 .home-news-indicators { display: flex; align-items: center; gap: 8px; }
 
 /* A área clicável é maior que a barra de 4px desenhada no Figma. */
@@ -181,7 +181,7 @@
 .home-news-pause img { display: block; max-width: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-news-track { transition: none; }
+  .home-news-track, .home-news-viewport { transition: none; }
 }
 
 @media (max-width: 760px) {

@@ -368,7 +368,7 @@ export function DetailTable({
                   {showWeight && <th rowSpan={2} scope="col" title="Peso dentro do nível hierárquico superior">Peso</th>}
                   <th colSpan={4} scope="colgroup">{primaryLabel} · {primaryRegionalLabel}</th>
                   <th colSpan={4} scope="colgroup">{comparisonLabel} · {comparisonRegionalLabel}</th>
-                  <th rowSpan={2} scope="col">Ano do dado</th>
+                  <th rowSpan={2} scope="col">Ano</th>
                   <th rowSpan={2} scope="col">Descrição</th>
                   <th rowSpan={2} scope="col" title="Unidade original do indicador (mil, mi, bi, %, R$ etc.). As notas de ranking são normalizadas.">Unidade</th>
                   {showResponsibility && <th rowSpan={2} scope="col">{responsibilityHeader}</th>}
@@ -384,7 +384,7 @@ export function DetailTable({
                 <th className="detail-hierarchy-header" scope="col">{hierarchyLabel}</th>
                 {showWeight && <th scope="col" title="Peso dentro do nível hierárquico superior">Peso</th>}
                 <th scope="col">Ranking Brasil</th><th scope="col">Nota no Brasil</th><th scope="col">Ranking {regionalScope}</th><th scope="col">Nota média {regionalScope}</th>
-                <th scope="col">Ano do dado</th><th scope="col">Descrição</th><th scope="col" title="Unidade original do indicador (mil, mi, bi, %, R$ etc.). As notas de ranking são normalizadas.">Unidade</th>{showResponsibility && <th scope="col">{responsibilityHeader}</th>}
+                <th scope="col">Ano</th><th scope="col">Descrição</th><th scope="col" title="Unidade original do indicador (mil, mi, bi, %, R$ etc.). As notas de ranking são normalizadas.">Unidade</th>{showResponsibility && <th scope="col">{responsibilityHeader}</th>}
                 <th scope="col">Fonte</th>
               </tr>
             )}

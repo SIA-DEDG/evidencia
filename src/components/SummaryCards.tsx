@@ -8,26 +8,39 @@ interface SummaryCardsProps {
   labels: { national: string; regional: string }
 }
 
-function RankingCard({ title, metric, ranking, decimals }: { title: string; metric: string; ranking: RankingItem[]; decimals: number }) {
-  const [first, ...remaining] = ranking
+/** Marca-d'água da lâmpada no canto dos cards de resumo (Figma "marca-dagua/lampada"). */
+export function SummaryWatermark() {
+  return (
+    <span aria-hidden="true" className="summary-watermark">
+      <img alt="" className="summary-watermark-top" height="118.766" src="/assets/summary-watermark-bulb-top.svg" width="113.17" />
+      <img alt="" className="summary-watermark-base" height="36.6749" src="/assets/summary-watermark-bulb-base.svg" width="52.2323" />
+    </span>
+  )
+}
+
+export function RankingCard({ title, metric, ranking, decimals, className = '' }: { title: string; metric: string; ranking: RankingItem[]; decimals: number; className?: string }) {
+  const [first, ...remaining] = ranking.slice(0, 5)
+  const score = (value: number) => value.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
 
   return (
-    <article className="summary-card ranking-summary">
+    <article className={`summary-card ranking-summary ${className}`.trim()}>
+      <SummaryWatermark />
       <p className="eyebrow">{title} · {metric}</p>
       {first && (
-        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <strong className="min-w-0 break-words text-lg leading-snug text-brand-700 dark:text-blue-200">{first.position}º {first.name}</strong>
-          <span className="text-sm text-muted dark:text-slate-400">nota {first.value.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</span>
-        </div>
+        <p className="ranking-summary-first">
+          <strong>{first.position}º {first.name}</strong>
+          <span>nota {score(first.value)}</span>
+        </p>
       )}
-      <div className="mt-3 grid grid-flow-col grid-cols-2 grid-rows-2 gap-x-4 gap-y-2">
+      {/* Leitura por linha, como no Figma: 2º e 3º na primeira linha, 4º e 5º na segunda. */}
+      <ol className="ranking-summary-rest">
         {remaining.map((item) => (
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1" key={item.name}>
-            <strong className="min-w-0 break-words text-base leading-snug text-brand-700 dark:text-blue-200">{item.position}º {item.name}</strong>
-            <span className="text-sm text-muted dark:text-slate-400">{item.value.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</span>
-          </div>
+          <li key={item.code ?? item.name}>
+            <strong>{item.position}º {item.name}</strong>
+            <span>{score(item.value)}</span>
+          </li>
         ))}
-      </div>
+      </ol>
     </article>
   )
 }
@@ -38,13 +51,14 @@ export function SummaryCards({ summary, national, regional, kind, labels }: Summ
     <section className="summary-grid" aria-label="Resumo dos indicadores">
       {summary.map((item) => (
         <article className={item.emphasis === 'primary' ? 'summary-card summary-card-primary' : 'summary-card'} key={item.eyebrow}>
+          <SummaryWatermark />
           <p className="eyebrow">{item.eyebrow}</p>
-          <h3 className="mt-1 text-lg font-semibold text-brand-700 dark:text-blue-200">{item.title}</h3>
-          <p className="mt-1 text-sm text-muted dark:text-slate-400">{item.metric}</p>
-          <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <strong className="text-[20px] leading-6 text-brand-700 dark:text-blue-200">{item.rank}</strong>
-            <span className="text-sm text-muted dark:text-slate-400">{item.note}</span>
-          </div>
+          <h3 className="summary-card-title">{item.title}</h3>
+          <p className="summary-card-metric">{item.metric}</p>
+          <p className="summary-card-rank">
+            <strong>{item.rank}</strong>
+            <span>{item.note}</span>
+          </p>
         </article>
       ))}
       <RankingCard decimals={decimals} metric={summary[0]?.metric ?? 'Nota Geral'} ranking={national} title={labels.national} />

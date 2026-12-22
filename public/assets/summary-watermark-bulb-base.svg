@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52.2323" height="36.6749" viewBox="0 0 52.2323 36.6749" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2">
+<path id="Ellipse 29" d="M6.21793 18.3376C6.21793 23.2009 8.31396 27.8651 12.0449 31.3041C15.7759 34.743 20.8361 36.6749 26.1125 36.6749C31.3889 36.6749 36.4491 34.743 40.1801 31.3041C43.911 27.8651 46.0071 23.2009 46.0071 18.3376L26.1125 18.3376L6.21793 18.3376Z" fill="url(#paint0_linear_0_75)"/>
+<rect id="Rectangle 69" y="2.48707" width="52.2322" height="11.1926" rx="2.48725" fill="url(#paint1_linear_0_75)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_75" x1="26.1125" y1="0.00019455" x2="26.1125" y2="36.6749" gradientUnits="userSpaceOnUse">
+<stop stop-color="#034EA2"/>
+<stop offset="1" stop-color="#011D3C"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_75" x1="26.1161" y1="2.48707" x2="26.1161" y2="22.3851" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-color="#666666"/>
+</linearGradient>
+</defs>
+</svg>
