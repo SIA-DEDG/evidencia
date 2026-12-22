@@ -1,5 +1,5 @@
 import type { DashboardDataset, DashboardKind, FilterDefinition, SelectOption } from '../types/dashboard'
-import type { PageId } from '../components/Header'
+import type { PageId } from '../components/HeaderIntegration'
 
 export interface DashboardSearchInterpretation {
   kind: DashboardKind | 'sobre'
@@ -105,7 +105,7 @@ export function detectDashboardKind(command: string, currentPage: PageId): Dashb
   if (/\bibid\b/.test(query)) return 'ibid'
   if (/\b(municipio|municipios|municipal|cidade|cidades)\b/.test(query)) return 'clp-municipios'
   if (/\bclp\b/.test(query)) return currentPage === 'clp-municipios' ? currentPage : 'clp-estados'
-  if (currentPage === 'sobre' || currentPage === 'comparativo') return 'ibid'
+  if (currentPage === 'sobre' || currentPage === 'noticias' || currentPage === 'comparativo') return 'ibid'
   return currentPage
 }
 

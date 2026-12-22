@@ -3,14 +3,16 @@ import { SiaFooter } from '@sia-dedg/shared-ui'
 import { AboutPage } from './components/AboutPage'
 import { ComparisonPage } from './components/ComparisonPage'
 import { DashboardPage } from './components/DashboardPage'
-import { HeaderIntegration, type PageId } from './components/HeaderIntegration'
+import { HeaderIntegration, isContentPage, type PageId } from './components/HeaderIntegration'
 import { LoadingState } from './components/LoadingState'
+import { NewsPage } from './components/NewsPage'
+import { features } from './config/features'
 import { dashboardRepository } from './data/dashboardRepository'
 import { pillarRelation } from './data/studyRelations'
 import { detectDashboardKind, interpretDashboardSearch, normalizeSearchText } from './data/dashboardSearch'
 import type { ComparisonDataset, DashboardDataset, DataMeta } from './types/dashboard'
 
-const allowedPages: PageId[] = ['sobre', 'ibid', 'clp-estados', 'clp-municipios', 'comparativo']
+const allowedPages: PageId[] = ['sobre', ...(features.news ? ['noticias' as const] : []), 'ibid', 'clp-estados', 'clp-municipios', 'comparativo']
 const fontScales = [0.9, 1, 1.1, 1.2]
 const fontScaleStorageKey = 'observatorio:escala-fonte'
 
@@ -51,7 +53,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', syncHash)
   }, [])
 
-  const loadDashboard = useCallback(async (kind: Exclude<PageId, 'sobre' | 'comparativo'>, filters: Record<string, string> = {}) => {
+  const loadDashboard = useCallback(async (kind: Exclude<PageId, 'sobre' | 'noticias' | 'comparativo'>, filters: Record<string, string> = {}) => {
     const requestId = ++requestSequence.current
     setLoading(true)
     setError(null)
@@ -122,7 +124,7 @@ export default function App() {
       skipNextPageLoad.current = false
       return
     }
-    if (page === 'sobre') {
+    if (isContentPage(page)) {
       requestSequence.current += 1
       setDashboard(null)
       setComparison(null)
@@ -223,9 +225,9 @@ export default function App() {
         onSmartSearch={applySmartSearch}
         page={page}
       />
-      {loading && page === 'sobre' && <LoadingState label="Interpretando busca e carregando dados" overlay />}
-      {page !== 'sobre' && loading && !dashboard && !comparison && <div className="page-shell page-fill"><LoadingState label={page === 'comparativo' ? 'Carregando comparação entre os estudos' : 'Carregando dados do painel'} /></div>}
-      {page !== 'sobre' && error && !dashboard && !comparison && (
+      {loading && isContentPage(page) && <LoadingState label="Interpretando busca e carregando dados" overlay />}
+      {!isContentPage(page) && loading && !dashboard && !comparison && <div className="page-shell page-fill"><LoadingState label={page === 'comparativo' ? 'Carregando comparação entre os estudos' : 'Carregando dados do painel'} /></div>}
+      {!isContentPage(page) && error && !dashboard && !comparison && (
         <div className="page-shell page-fill">
           <div className="data-error" role="alert">
             <strong>Não foi possível carregar os dados.</strong>
@@ -237,6 +239,7 @@ export default function App() {
       {page === 'sobre' && (
         <AboutPage onNavigate={navigate} />
       )}
+      {page === 'noticias' && <NewsPage onBack={() => navigate('sobre')} />}
       {comparison && page === 'comparativo' && (
         <div className="relative flex-1">
           {loading && <LoadingState label="Atualizando comparação" overlay />}

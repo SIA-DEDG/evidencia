@@ -3,6 +3,7 @@ import {
   type HeaderSearchAdapter,
 } from '@sia-dedg/shared-ui'
 import type { PageId } from '../components/HeaderIntegration'
+import { features } from '../config/features'
 
 interface HeaderSearchResult {
   id: string
@@ -24,6 +25,12 @@ const sections = [
     label: 'Início',
     description: 'Apresentação dos índices e fontes',
     keywords: 'sobre painel início estudos fontes',
+  },
+  {
+    id: 'noticias',
+    label: 'Notícias',
+    description: 'Novas edições e resultados do IBID e do CLP',
+    keywords: 'notícias noticias novidades divulgação edições resultados',
   },
   {
     id: 'ibid',
@@ -62,6 +69,7 @@ export function createEvidenciaHeaderSearch({
       const normalizedQuery = normalizeSearchText(query)
       const tokens = normalizedQuery.split(' ').filter(Boolean)
       const matchingSections = sections.filter((section) => {
+        if (section.id === 'noticias' && !features.news) return false
         const content = normalizeSearchText(
           `${section.label} ${section.description} ${section.keywords}`,
         )

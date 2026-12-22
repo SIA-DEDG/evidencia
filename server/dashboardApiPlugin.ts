@@ -3,6 +3,7 @@ import pg from 'pg'
 import type { Plugin } from 'vite'
 import type { DashboardDataset, DashboardKind } from '../src/types/dashboard.js'
 import { DashboardService } from './dashboardService.js'
+import { createNewsHandler } from './newsApi.js'
 
 const dashboardKinds = new Set<DashboardKind>(['ibid', 'clp-estados', 'clp-municipios'])
 const cacheTtlMs = 60_000
@@ -25,6 +26,19 @@ export function dashboardApiPlugin(connectionString: string | undefined): Plugin
   const cache = new Map<string, CacheEntry>()
   const pending = new Map<string, Promise<DashboardDataset>>()
 
+  function getPool() {
+    if (!connectionString) return undefined
+    pool ??= new pg.Pool({
+      connectionString,
+      max: 5,
+      idleTimeoutMillis: 30_000,
+      ssl: { rejectUnauthorized: false },
+    })
+    return pool
+  }
+
+  const newsHandler = createNewsHandler(getPool)
+
   function handler(request: IncomingMessage, response: ServerResponse) {
     if (request.method !== 'GET') {
       json(response, 405, { error: 'Método não permitido.' })
@@ -35,13 +49,7 @@ export function dashboardApiPlugin(connectionString: string | undefined): Plugin
       return
     }
 
-    pool ??= new pg.Pool({
-      connectionString,
-      max: 5,
-      idleTimeoutMillis: 30_000,
-      ssl: { rejectUnauthorized: false },
-    })
-    const service = new DashboardService(pool)
+    const service = new DashboardService(getPool()!)
 
     const url = new URL(request.url ?? '/', 'http://localhost')
     // A página inicial pede só a data da última carga e o período dos dados.
@@ -99,9 +107,11 @@ export function dashboardApiPlugin(connectionString: string | undefined): Plugin
     name: 'dashboard-postgres-api',
     configureServer(server) {
       server.middlewares.use('/api/dashboard', handler)
+      server.middlewares.use('/api/noticias', (request, response) => void newsHandler(request, response))
     },
     configurePreviewServer(server) {
       server.middlewares.use('/api/dashboard', handler)
+      server.middlewares.use('/api/noticias', (request, response) => void newsHandler(request, response))
     },
   }
 }

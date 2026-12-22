@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { HomeAssistantV3 } from './HomeAssistantV3'
 import { HomeNewsV3 } from './HomeNewsV3'
+import { features } from '../config/features'
 import { HomeV3Intro } from './HomeV3Intro'
 
 type StudyPage = 'ibid' | 'clp-estados' | 'clp-municipios'
@@ -268,7 +269,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       <HomeAssistantV3 />
-      <HomeNewsV3 />
+      {features.news && <HomeNewsV3 />}
     </main>
   )
 }

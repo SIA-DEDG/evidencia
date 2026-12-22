@@ -8,7 +8,10 @@ import {
 import '@sia-dedg/shared-ui/styles.css'
 import { createEvidenciaHeaderSearch } from '../data/headerSearchAdapter'
 
-export type PageId = 'sobre' | 'ibid' | 'clp-estados' | 'clp-municipios' | 'comparativo'
+export type PageId = 'sobre' | 'noticias' | 'ibid' | 'clp-estados' | 'clp-municipios' | 'comparativo'
+
+/** Páginas sem painel de dados: não buscam /api/dashboard nem mostram a faixa de atualização. */
+export const isContentPage = (page: PageId): page is 'sobre' | 'noticias' => page === 'sobre' || page === 'noticias'
 
 interface HeaderIntegrationProps {
   page: PageId
@@ -54,7 +57,7 @@ export function HeaderIntegration({
   return (
     <>
       <SiaHeader
-        activeNavigationId={page.startsWith('clp') ? 'clp-estados' : page}
+        activeNavigationId={page.startsWith('clp') ? 'clp-estados' : page === 'noticias' ? 'sobre' : page}
         currentProject="evidencia"
         fontScale={fontScale}
         fontScales={[0.9, 1, 1.1, 1.2]}
@@ -79,7 +82,7 @@ export function HeaderIntegration({
         searchPlaceholder="Buscar no EvidencIA"
         utilityLabel="Site SIA"
       />
-      {page !== 'sobre' && dataMeta && (
+      {!isContentPage(page) && dataMeta && (
         <div className="update-strip">
           <span>
             <CalendarClock aria-hidden="true" size={18} />
