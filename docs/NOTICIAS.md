@@ -1,6 +1,6 @@
 # Notícias do EvidencIA Inovação
 
-> **Situação atual: desligada.** A parte de notícias está escondida até a curadoria ser validada: a seção da página inicial, a página `#/noticias` e o atalho na busca não aparecem. Para religar, troque `news: false` para `true` em `src/config/features.ts` e publique. A rota `/api/noticias` continua ativa (só leitura) para testar a tabela antes de religar o site.
+> **Situação atual: desligada.** A parte de notícias está escondida até a curadoria ser validada: a seção da página inicial, a página `/noticias` e o atalho na busca não aparecem. Para religar, troque `news: false` para `true` em `src/config/features.ts` e publique. A rota `/api/noticias` continua ativa (só leitura) para testar a tabela antes de religar o site.
 
 ## Política editorial
 
@@ -20,7 +20,7 @@ O banco garante parte dessas regras sozinho: recusa `publicada` sem `aprovado_po
 | Tabela `public.noticias` e carga inicial | `db/noticias.sql` |
 | Rota `GET /api/noticias` (só `status = 'publicada'`, cache de 1 minuto) | `server/newsApi.ts`, `server/newsService.ts`, `api/noticias.ts` (Vercel) |
 | Carrossel da página inicial | `src/components/HomeNewsV3.tsx` |
-| Página "Todas as notícias" (`#/noticias`) | `src/components/NewsPage.tsx` |
+| Página "Todas as notícias" (`/noticias`) | `src/components/NewsPage.tsx` |
 | Lista de reserva, usada só se a API falhar | `src/data/news.ts` |
 
 Ordem de exibição: `prioridade` (maior primeiro) e depois a data mais recente. Sem nenhuma notícia publicada, a seção some da página inicial.

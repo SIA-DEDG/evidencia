@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "test:highlights": "node --test tests/highlights.test.mjs",
     "test:news": "node --test tests/news.test.mjs",
+    "test:routes": "node --test tests/routes.test.mjs",
     "preview": "vite preview",
     "start": "vite preview"
   },

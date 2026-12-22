@@ -6,13 +6,12 @@ import { DashboardPage } from './components/DashboardPage'
 import { HeaderIntegration, isContentPage, type PageId } from './components/HeaderIntegration'
 import { LoadingState } from './components/LoadingState'
 import { NewsPage } from './components/NewsPage'
-import { features } from './config/features'
 import { dashboardRepository } from './data/dashboardRepository'
 import { pillarRelation } from './data/studyRelations'
 import { detectDashboardKind, interpretDashboardSearch, normalizeSearchText } from './data/dashboardSearch'
+import { goTo, onPageChange, pathFor, readCurrentPage } from './data/routes'
 import type { ComparisonDataset, DashboardDataset, DataMeta } from './types/dashboard'
 
-const allowedPages: PageId[] = ['sobre', ...(features.news ? ['noticias' as const] : []), 'ibid', 'clp-estados', 'clp-municipios', 'comparativo']
 const fontScales = [0.9, 1, 1.1, 1.2]
 const fontScaleStorageKey = 'observatorio:escala-fonte'
 
@@ -25,13 +24,8 @@ function initialFontScale() {
   }
 }
 
-function pageFromHash(): PageId {
-  const value = window.location.hash.replace('#/', '') as PageId
-  return allowedPages.includes(value) ? value : 'sobre'
-}
-
 export default function App() {
-  const [page, setPage] = useState<PageId>(pageFromHash)
+  const [page, setPage] = useState<PageId>(readCurrentPage)
   const [dashboard, setDashboard] = useState<DashboardDataset | null>(null)
   const [comparison, setComparison] = useState<ComparisonDataset | null>(null)
   const [siteMeta, setSiteMeta] = useState<DataMeta | null>(null)
@@ -47,11 +41,8 @@ export default function App() {
     })
   }, [])
 
-  useEffect(() => {
-    const syncHash = () => setPage(pageFromHash())
-    window.addEventListener('hashchange', syncHash)
-    return () => window.removeEventListener('hashchange', syncHash)
-  }, [])
+  // Endereços limpos (/ibid, /clp...): segue a página nos links do app e nos botões voltar/avançar.
+  useEffect(() => onPageChange(() => setPage(readCurrentPage())), [])
 
   const loadDashboard = useCallback(async (kind: Exclude<PageId, 'sobre' | 'noticias' | 'comparativo'>, filters: Record<string, string> = {}) => {
     const requestId = ++requestSequence.current
@@ -163,8 +154,7 @@ export default function App() {
   }, [fontScale])
 
   function navigate(next: PageId) {
-    if (window.location.hash === `#/${next}`) setPage(next)
-    else window.location.hash = `/${next}`
+    goTo(next)
   }
 
   const applySmartSearch = useCallback(async (command: string) => {
@@ -200,7 +190,7 @@ export default function App() {
 
       if (page !== target) {
         skipNextPageLoad.current = true
-        window.history.pushState(null, '', `#/${target}`)
+        window.history.pushState(null, '', pathFor(target))
         setPage(target)
       }
       setDashboard(value)

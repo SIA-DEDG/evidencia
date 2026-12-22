@@ -1,6 +1,7 @@
 import { Play } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNews } from '../data/news'
+import { handleLinkClick, pathFor } from '../data/routes'
 import { NewsCard } from './NewsCard'
 import './HomeNewsV3.css'
 
@@ -88,7 +89,7 @@ export function HomeNewsV3() {
           <p>Novas edições, resultados e destaques do IBID, do CLP e de outros estudos sobre o Piauí.</p>
         </div>
         <div className="home-news-nav">
-          <a className="home-news-all" href="#/noticias">
+          <a className="home-news-all" href={pathFor('noticias')} onClick={handleLinkClick('noticias')}>
             Ver todas as notícias
             <img alt="" aria-hidden="true" height="16" src="/assets/news-arrow-right.svg" width="16" />
           </a>

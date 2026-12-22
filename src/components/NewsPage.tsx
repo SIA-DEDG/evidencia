@@ -10,7 +10,7 @@ type StudyFilter = 'todas' | NewsStudy
 
 const filterLabels: Record<StudyFilter, string> = { todas: 'Todas', ibid: 'IBID', clp: 'CLP', outro: 'Outros estudos' }
 
-/** Página "Todas as notícias" (#/noticias): a lista completa do que foi publicado, com filtro por estudo. */
+/** Página "Todas as notícias" (/noticias): a lista completa do que foi publicado, com filtro por estudo. */
 export function NewsPage({ onBack }: { onBack(): void }) {
   const news = useNews()
   const [filter, setFilter] = useState<StudyFilter>('todas')

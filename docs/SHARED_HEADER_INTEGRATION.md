@@ -98,7 +98,7 @@ O CSS do componente já é compilado a partir do Tailwind e possui classes prefi
   currentProject="evidencia"
   logoSrc="/assets/evidencia-logo.svg"
   logoAlt="Descrição acessível da logo"
-  homeHref="/#/sobre"
+  homeHref="/"
   onHome={() => onNavigate('sobre')}
   navigationItems={navigationItems}
   activeNavigationId={activeNavigationId}

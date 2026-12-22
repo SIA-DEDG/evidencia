@@ -61,7 +61,7 @@ export function HeaderIntegration({
         currentProject="evidencia"
         fontScale={fontScale}
         fontScales={[0.9, 1, 1.1, 1.2]}
-        homeHref="/#/sobre"
+        homeHref="/"
         desktopLogoHeight={56}
         desktopLogoWidth={262}
         logoAlt="EvidencIA Inovação"
